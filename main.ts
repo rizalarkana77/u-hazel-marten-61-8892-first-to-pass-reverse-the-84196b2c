@@ -47,6 +47,7 @@ function reverseLines(buf: Buffer): Buffer {
 const arg = process.argv[2];
 if (arg !== undefined) {
   const out = reverseLines(readFileSync(arg));
+  // A pipe may take only part of a write; loop until all is out.
   let written = 0;
   while (written < out.length) {
     written += writeSync(1, out, written, out.length - written);
